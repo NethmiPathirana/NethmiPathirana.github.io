@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Racing performance dashboard | Nethmi Pathirana</title>
+<meta name="description" content="Power BI case study: venue turnover, meetings held and data submission quality across 12 racing venues.">
+<link rel="stylesheet" href="../assets/css/style.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+
+<header class="site-header">
+  <div class="wrap">
+    <a class="brand" href="../index.html">Nethmi <span>Pathirana</span></a>
+    <nav class="nav" aria-label="Main">
+      <a href="../index.html">Home</a>
+      <a href="../projects.html" aria-current="page">Projects</a>
+      <a href="../research.html">Research</a>
+      <a href="../about.html">About</a>
+      <a href="../contact.html">Contact</a>
+    </nav>
+  </div>
+</header>
+
+<div class="page-head">
+  <div class="wrap">
+    <p class="crumbs"><a href="../projects.html">Projects</a> / Racing performance dashboard</p>
+    <p class="eyebrow">Business intelligence · Power BI</p>
+    <h1>Racing performance dashboard</h1>
+    <p>A three-page Power BI report that shows how 12 race venues performed in 2025 and why some data submissions failed, with findings and recommendations on the last page.</p>
+    <div class="actions">
+      <a class="btn btn-solid" href="../assets/docs/racing-dashboard.pdf">View the full report (PDF)</a>
+    </div>
+  </div>
+</div>
+
+<main id="main" class="wrap">
+
+  <section>
+    <div class="split">
+      <div class="prose">
+        <h2>The problem</h2>
+        <p>A racing body needs to know which venues are growing, which are falling behind and whether the data that venues send in can be trusted. Turnover was slightly below target, and some venue submissions were failing checks.</p>
+        <h2 style="margin-top:32px">What I did</h2>
+        <ul>
+          <li>Cleaned and shaped 1,198 records in Power Query.</li>
+          <li>Connected six tables in one data model so venue, code, region and year filters work across every page.</li>
+          <li>Wrote DAX measures for turnover, growth on last year, percentage of target, turnover per meeting and failure rate.</li>
+          <li>Designed three pages: Overview, Venues and Data Quality, with year, region and code slicers.</li>
+          <li>Wrote findings and recommendations directly into the report so readers know what to do next.</li>
+        </ul>
+        <p class="note">This project uses practice data I created for a portfolio. The venues and figures are not real.</p>
+      </div>
+      <aside class="aside">
+        <h3>Project details</h3>
+        <dl>
+          <dt>Tools</dt><dd>Power BI Desktop, Power Query, DAX</dd>
+          <dt>Data</dt><dd>1,198 records across six tables, 12 venues, 3 racing codes</dd>
+          <dt>Pages</dt><dd>Overview, Venues, Data Quality</dd>
+          <dt>Skills</dt><dd>Data cleaning, data modelling, KPI design, data quality analysis, report design</dd>
+        </dl>
+      </aside>
+    </div>
+  </section>
+
+  <section aria-labelledby="kpis">
+    <h2 id="kpis">Headline numbers for 2025</h2>
+    <div class="stats">
+      <div class="stat"><b>$237.9M</b><span>Total turnover</span></div>
+      <div class="stat"><b>−2.1%</b><span>Turnover growth on 2024</span></div>
+      <div class="stat"><b>99.7%</b><span>Of turnover target</span></div>
+      <div class="stat"><b>578</b><span>Meetings held</span></div>
+      <div class="stat"><b>6.6%</b><span>Submissions failed (38)</span></div>
+    </div>
+  </section>
+
+  <section aria-labelledby="findings">
+    <h2 id="findings">What I found</h2>
+    <div class="findings">
+      <div class="finding"><b>Coral Shore fell 26%</b><p>It held 42 meetings instead of 54, a 22% drop. Turnover per meeting fell only about 5%, so fewer meetings explain most of the fall.</p></div>
+      <div class="finding"><b>Missing attendance is the main fault</b><p>It caused 22 of the 38 failed submissions. Wrong date formats caused 8.</p></div>
+      <div class="finding"><b>Three venues had half the failures</b><p>Sugar Town, Coral Shore and Mulga Plains had 19 of the 38 failures, with failure rates of 14.5% to 18.8%.</p></div>
+      <div class="finding"><b>Growth follows meetings</b><p>Palm Junction (+37%) and Range View (+27%) both held more meetings than in 2024.</p></div>
+    </div>
+
+    <h3 style="margin-top:36px">Failed submissions by reason</h3>
+    <div class="table-wrap">
+      <table>
+        <thead><tr><th>Reason</th><th class="num">Failures</th><th>Share</th></tr></thead>
+        <tbody>
+          <tr class="highlight"><td>Missing attendance</td><td class="num">22</td><td><div class="bar warn"><i style="width:58%"></i></div></td></tr>
+          <tr><td>Wrong date format</td><td class="num">8</td><td><div class="bar"><i style="width:21%"></i></div></td></tr>
+          <tr><td>Duplicate file</td><td class="num">4</td><td><div class="bar"><i style="width:11%"></i></div></td></tr>
+          <tr><td>Unknown venue code</td><td class="num">4</td><td><div class="bar"><i style="width:11%"></i></div></td></tr>
+          <tr class="total"><td>Total</td><td class="num">38</td><td></td></tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <section aria-labelledby="recs">
+    <h2 id="recs">What I recommended</h2>
+    <ol class="prose" style="max-width:44em">
+      <li>Make attendance a required field on the submission form. This alone would have prevented 22 of the 38 failures.</li>
+      <li>Help the three venues with the most problems, starting with Sugar Town.</li>
+      <li>Ask Coral Shore why it held fewer meetings.</li>
+      <li>Follow up the 4 submissions that are still open.</li>
+    </ol>
+  </section>
+
+  <section aria-labelledby="pages">
+    <h2 id="pages">The report</h2>
+    <div class="gallery">
+      <figure>
+        <img src="../assets/img/racing-overview.jpg" alt="Overview page with turnover, growth, target and meetings cards, a turnover versus target line chart, a turnover by code donut chart, average attendance by month and turnover by venue">
+        <figcaption>Overview: turnover tracked close to target in most months. Thoroughbred racing made up 61% of turnover.</figcaption>
+      </figure>
+      <figure>
+        <img src="../assets/img/racing-venues.jpg" alt="Venues page with turnover growth by venue, a venue details table and a meetings last year versus meetings held chart">
+        <figcaption>Venues: growth by venue, a detail table and meetings compared with last year.</figcaption>
+      </figure>
+      <figure>
+        <img src="../assets/img/racing-data-quality.jpg" alt="Data quality page with failed submission cards, failures by reason, failure rate by venue, open submissions, findings and recommendations">
+        <figcaption>Data Quality: failures by reason and venue, open items, findings and recommendations.</figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <nav class="pager" aria-label="More projects">
+    <a href="../projects.html"><small>Back to</small>All projects</a>
+    <a href="skin-cancer-xai.html" style="text-align:right"><small>Next project</small>Explainable AI for skin cancer prediction →</a>
+  </nav>
+
+</main>
+
+<footer class="site-footer">
+  <div class="wrap">
+    <p>© 2026 Nethmi Pathirana · Brisbane, Australia</p>
+    <nav aria-label="Footer">
+      <a href="../projects.html">Projects</a>
+      <a href="../research.html">Research</a>
+      <a href="../about.html">About</a>
+      <a href="mailto:nethupathiranak@gmail.com">nethupathiranak@gmail.com</a>
+    </nav>
+  </div>
+</footer>
+</body>
+</html>

@@ -1,0 +1,229 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Explainable AI for early skin cancer prediction | Nethmi Pathirana</title>
+<meta name="description" content="MSc research: a multimodal, calibrated and explainable deep learning framework for skin lesion classification using dermoscopic images and clinical data.">
+<link rel="stylesheet" href="../assets/css/style.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+
+<header class="site-header">
+  <div class="wrap">
+    <a class="brand" href="../index.html">Nethmi <span>Pathirana</span></a>
+    <nav class="nav" aria-label="Main">
+      <a href="../index.html">Home</a>
+      <a href="../projects.html" aria-current="page">Projects</a>
+      <a href="../research.html">Research</a>
+      <a href="../about.html">About</a>
+      <a href="../contact.html">Contact</a>
+    </nav>
+  </div>
+</header>
+
+<div class="page-head">
+  <div class="wrap">
+    <p class="crumbs"><a href="../projects.html">Projects</a> / Explainable AI for skin cancer prediction</p>
+    <p class="eyebrow">MSc research project · 2026</p>
+    <h1>Multimodal and explainable deep learning for early skin cancer prediction</h1>
+    <p>A model that reads a dermoscopic image together with the patient's age, sex and lesion location, predicts one of seven lesion types, reports how confident it is and shows which part of the image drove the prediction.</p>
+  </div>
+</div>
+
+<main id="main" class="wrap">
+
+  <section aria-label="Key results">
+    <div class="stats" style="margin-top:0">
+      <div class="stat"><b>92.55%</b><span>Validation accuracy</span></div>
+      <div class="stat"><b>91.33%</b><span>Macro F1 across 7 classes</span></div>
+      <div class="stat"><b>5.18% → 0.91%</b><span>Calibration error after temperature scaling</span></div>
+      <div class="stat"><b>10,015</b><span>Dermoscopic images from 7,470 lesions</span></div>
+    </div>
+  </section>
+
+  <section>
+    <div class="split">
+      <div class="prose">
+        <h2>Why this matters</h2>
+        <p>Skin cancer outcomes depend on how early it is found. Dermoscopy helps, but lesion types can look alike and diagnosis varies between clinicians. Many published models use the image alone and report only accuracy.</p>
+        <p>In a clinical setting that is not enough. A useful model must also:</p>
+        <ul>
+          <li>work well on rare lesion types, not only the common one,</li>
+          <li>be tested on lesions it has never seen,</li>
+          <li>give confidence scores that can be trusted, and</li>
+          <li>show what it looked at.</li>
+        </ul>
+        <p>This project brings all of these into one framework.</p>
+      </div>
+      <aside class="aside">
+        <h3>Project details</h3>
+        <dl>
+          <dt>Degree</dt><dd>MSc Big Data Analytics, Robert Gordon University (Aberdeen), delivered with Informatics Institute of Technology</dd>
+          <dt>Timeline</dt><dd>November 2025 to April 2026</dd>
+          <dt>Dataset</dt><dd>HAM10000: 10,015 images, 7 diagnostic classes, age, sex and lesion location</dd>
+          <dt>Tools</dt><dd>Python, PyTorch, Swin Transformer, Grad-CAM, Streamlit, Google Colab (NVIDIA T4)</dd>
+          <dt>Methods</dt><dd>Multimodal fusion, group-based splitting, class weighting, temperature scaling, uncertainty analysis, explainable AI</dd>
+        </dl>
+      </aside>
+    </div>
+  </section>
+
+  <section aria-labelledby="data">
+    <h2 id="data">Understanding the data first</h2>
+    <p class="section-intro">Exploratory analysis shaped every design decision.</p>
+    <div class="findings">
+      <div class="finding"><b>Severe class imbalance</b><p>Melanocytic nevi make up 67% of images. Dermatofibroma is just 1.15% (115 images) and vascular lesions 1.42%.</p></div>
+      <div class="finding"><b>Repeated lesions</b><p>10,015 images come from only 7,470 lesions. 4,501 images belong to lesions with several photos, so a random split would leak near-copies into validation.</p></div>
+      <div class="finding"><b>Patient details carry signal</b><p>Nevi make up 95% of lesions in 10 to 20 year olds, while carcinoma and melanoma become more common after 60. Face lesions are more often keratoses and basal cell carcinoma.</p></div>
+    </div>
+  </section>
+
+  <section aria-labelledby="approach">
+    <h2 id="approach">The approach</h2>
+    <p class="section-intro">Two branches learn from the image and the patient details separately. Their features are joined and passed to a small classifier.</p>
+
+    <div class="pipeline" role="img" aria-label="Pipeline: a dermoscopic image goes through preprocessing and a Swin Transformer to give 768 image features. Age, sex and lesion location are encoded and passed through a small neural network to give 64 metadata features. The two are joined into 832 features, classified into 7 lesion types, calibrated, and explained with Grad-CAM.">
+      <div class="pipe-col">
+        <div class="pipe-box img"><b>Dermoscopic image</b><span>224 × 224, augmented in training</span></div>
+        <div class="pipe-box meta"><b>Patient details</b><span>age, sex, lesion location</span></div>
+      </div>
+      <div class="pipe-arrow" aria-hidden="true">→</div>
+      <div class="pipe-col">
+        <div class="pipe-box img"><b>Swin Transformer</b><span>pretrained, fine-tuned · 768 features</span></div>
+        <div class="pipe-box meta"><b>MLP encoder</b><span>19 inputs · 64 features</span></div>
+      </div>
+      <div class="pipe-arrow" aria-hidden="true">→</div>
+      <div class="pipe-col">
+        <div class="pipe-box"><b>Feature fusion</b><span>concatenated · 832 features</span></div>
+        <div class="pipe-box"><b>Classifier</b><span>7 lesion classes</span></div>
+      </div>
+      <div class="pipe-arrow" aria-hidden="true">→</div>
+      <div class="pipe-col">
+        <div class="pipe-box out"><b>Calibrated probabilities</b><span>temperature scaling</span></div>
+        <div class="pipe-box out"><b>Uncertainty and Grad-CAM</b><span>confidence, entropy, heatmap</span></div>
+      </div>
+    </div>
+
+    <div class="prose">
+      <h3>Key design choices</h3>
+      <ul>
+        <li><strong>No data leakage.</strong> I split the data by lesion ID, so every photo of a lesion sits in either training or validation, never both.</li>
+        <li><strong>Imbalance handled twice.</strong> Weighted random sampling balances each mini-batch, and class-weighted cross-entropy penalises mistakes on rare classes more.</li>
+        <li><strong>Balanced model selection.</strong> I kept the checkpoint with the best validation macro F1, not the best accuracy, with early stopping.</li>
+        <li><strong>Stable training.</strong> AdamW (learning rate 3×10⁻⁴, weight decay 10⁻⁴), cosine learning rate schedule, mixed precision and gradient clipping. About 11.5 hours on an NVIDIA T4.</li>
+        <li><strong>Simple metadata encoding.</strong> Missing ages filled with the median and scaled to 0 to 1; sex and location one-hot encoded with an "unknown" option.</li>
+      </ul>
+    </div>
+  </section>
+
+  <section aria-labelledby="results">
+    <h2 id="results">Results</h2>
+    <p class="section-intro">Validated on 2,014 images from lesions the model never saw in training.</p>
+
+    <h3>Adding patient details helps</h3>
+    <div class="compare" role="img" aria-label="Macro F1: metadata only 10.16%, image only 86.43%, image plus metadata 91.33%">
+      <div class="compare-row"><span>Metadata only</span><div class="track"><i style="width:10.16%"></i></div><span class="val">10.2%</span></div>
+      <div class="compare-row"><span>Image only</span><div class="track"><i style="width:86.43%"></i></div><span class="val">86.4%</span></div>
+      <div class="compare-row best"><span>Image + metadata</span><div class="track"><i style="width:91.33%"></i></div><span class="val">91.3%</span></div>
+    </div>
+    <p class="prose" style="margin-top:12px;color:var(--soft);font-size:.95rem">Macro F1 on the validation set. The image carries the main signal; patient details add about 5 points of macro F1 and 4 points of accuracy (88.62% → 92.55%).</p>
+
+    <h3 style="margin-top:36px">Performance by lesion type</h3>
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr><th>Class</th><th class="num">Precision</th><th class="num">Recall</th><th class="num">F1</th><th>F1</th><th class="num">Images</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>Actinic keratoses (akiec)</td><td class="num">0.912</td><td class="num">0.912</td><td class="num">0.912</td><td><div class="bar"><i style="width:91.2%"></i></div></td><td class="num">68</td></tr>
+          <tr><td>Basal cell carcinoma (bcc)</td><td class="num">0.914</td><td class="num">0.950</td><td class="num">0.931</td><td><div class="bar"><i style="width:93.1%"></i></div></td><td class="num">100</td></tr>
+          <tr><td>Benign keratosis (bkl)</td><td class="num">0.885</td><td class="num">0.942</td><td class="num">0.913</td><td><div class="bar"><i style="width:91.3%"></i></div></td><td class="num">205</td></tr>
+          <tr><td>Dermatofibroma (df)</td><td class="num">0.952</td><td class="num">0.909</td><td class="num">0.930</td><td><div class="bar"><i style="width:93%"></i></div></td><td class="num">22</td></tr>
+          <tr class="highlight"><td>Melanoma (mel)</td><td class="num">0.722</td><td class="num">0.901</td><td class="num">0.802</td><td><div class="bar warn"><i style="width:80.2%"></i></div></td><td class="num">222</td></tr>
+          <tr><td>Melanocytic nevi (nv)</td><td class="num">0.976</td><td class="num">0.926</td><td class="num">0.950</td><td><div class="bar"><i style="width:95%"></i></div></td><td class="num">1,363</td></tr>
+          <tr><td>Vascular lesions (vasc)</td><td class="num">0.970</td><td class="num">0.941</td><td class="num">0.955</td><td><div class="bar"><i style="width:95.5%"></i></div></td><td class="num">34</td></tr>
+          <tr class="total"><td>Macro average</td><td class="num">0.904</td><td class="num">0.926</td><td class="num">0.913</td><td></td><td class="num">2,014</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="findings">
+      <div class="finding"><b>Rare classes hold up</b><p>Dermatofibroma (22 images) and vascular lesions (34 images) both scored F1 above 0.93.</p></div>
+      <div class="finding"><b>Melanoma leans towards caution</b><p>The model catches 90% of melanomas. Its lower precision comes from flagging some benign moles as melanoma, which is the safer mistake for screening.</p></div>
+      <div class="finding"><b>Main confusion is mel vs nv</b><p>About 9% of melanomas were predicted as nevi and 5% of nevi as melanoma, a known hard boundary in dermoscopy.</p></div>
+    </div>
+
+    <h3 style="margin-top:36px">Comparison with published work on HAM10000</h3>
+    <div class="table-wrap">
+      <table>
+        <thead><tr><th>Study</th><th>Input</th><th>Method</th><th class="num">Accuracy</th></tr></thead>
+        <tbody>
+          <tr><td>Gallazzi et al. (2024)</td><td>Image</td><td>Swin Transformer</td><td class="num">86.37%</td></tr>
+          <tr><td>Ali et al. (2021)</td><td>Image</td><td>Custom DCNN</td><td class="num">90.48%</td></tr>
+          <tr><td>Jain et al. (2021)</td><td>Image</td><td>Xception</td><td class="num">91.43%</td></tr>
+          <tr><td>Khan et al. (2024)</td><td>Image + metadata</td><td>CNN-LSTM fusion</td><td class="num">92.0%</td></tr>
+          <tr class="highlight"><td><strong>This project</strong></td><td><strong>Image + metadata</strong></td><td><strong>Swin Transformer + MLP fusion</strong></td><td class="num"><strong>92.55%</strong></td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="prose" style="margin-top:12px;color:var(--soft);font-size:.95rem">Selected rows from a comparison with 12 published studies in the thesis. Studies use different splits, so this is a guide rather than a strict ranking; this project uses a stricter lesion-level split.</p>
+  </section>
+
+  <section aria-labelledby="trust">
+    <h2 id="trust">Making the predictions trustworthy</h2>
+    <div class="findings">
+      <div class="finding"><b>Calibrated confidence</b><p>Raw confidence scores were off by 5.18% on average. Temperature scaling (T = 2.50) cut this to 0.91%, so "90% confident" now means right about 90% of the time. The predicted class does not change.</p></div>
+      <div class="finding"><b>Uncertainty that means something</b><p>Average calibrated confidence was lowest for melanoma (0.84) and highest for basal cell carcinoma (0.96), matching how hard each class is. Low-confidence cases can be sent for review.</p></div>
+      <div class="finding"><b>Visual explanations</b><p>Grad-CAM heatmaps and Swin attention maps focus on the lesion itself, around pigment and irregular borders, rather than on the surrounding skin or image artefacts.</p></div>
+    </div>
+  </section>
+
+  <section aria-labelledby="app">
+    <h2 id="app">Prototype app</h2>
+    <div class="prose">
+      <p>I built a Streamlit app to show how the model could be used for decision support. A user enters age, sex and lesion location and uploads one or more images. The app returns:</p>
+      <ul>
+        <li>the predicted lesion type and the probability for every class,</li>
+        <li>an uncertainty score,</li>
+        <li>a Grad-CAM heatmap over the image and the effect of each patient detail, and</li>
+        <li>a JSON report to download.</li>
+      </ul>
+      <p class="note">This is a research prototype for decision support and education. It is not a medical device and does not replace a clinician or a biopsy.</p>
+    </div>
+  </section>
+
+  <section aria-labelledby="limits">
+    <h2 id="limits">Limitations and next steps</h2>
+    <div class="prose">
+      <ul>
+        <li>Tested on one public dataset. The next step is external validation on images from other clinics and devices.</li>
+        <li>Patient details are limited to age, sex and location. Lesion history and change over time could add more.</li>
+        <li>Uncertainty comes from the softmax output. Monte Carlo dropout or deep ensembles could give richer estimates and support a formal referral rule.</li>
+        <li>Explanations are qualitative. A review by clinicians would show whether the highlighted regions match diagnostic cues.</li>
+      </ul>
+      <p>A related paper on Swin Transformer and clinical metadata fusion has been accepted at EECon 2026. See <a href="../research.html">Research</a>.</p>
+    </div>
+  </section>
+
+  <nav class="pager" aria-label="More projects">
+    <a href="racing-dashboard.html"><small>Previous project</small>← Racing performance dashboard</a>
+    <a href="vendor-data-warehouse.html" style="text-align:right"><small>Next project</small>Vendor management data warehouse →</a>
+  </nav>
+
+</main>
+
+<footer class="site-footer">
+  <div class="wrap">
+    <p>© 2026 Nethmi Pathirana · Brisbane, Australia</p>
+    <nav aria-label="Footer">
+      <a href="../projects.html">Projects</a>
+      <a href="../research.html">Research</a>
+      <a href="../about.html">About</a>
+      <a href="mailto:nethupathiranak@gmail.com">nethupathiranak@gmail.com</a>
+    </nav>
+  </div>
+</footer>
+</body>
+</html>

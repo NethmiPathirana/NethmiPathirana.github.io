@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Vendor management data warehouse | Nethmi Pathirana</title>
+<meta name="description" content="Data warehouse case study: a star schema for purchasing data built in SQL Server and loaded with SSIS.">
+<link rel="stylesheet" href="../assets/css/style.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+
+<header class="site-header">
+  <div class="wrap">
+    <a class="brand" href="../index.html">Nethmi <span>Pathirana</span></a>
+    <nav class="nav" aria-label="Main">
+      <a href="../index.html">Home</a>
+      <a href="../projects.html" aria-current="page">Projects</a>
+      <a href="../research.html">Research</a>
+      <a href="../about.html">About</a>
+      <a href="../contact.html">Contact</a>
+    </nav>
+  </div>
+</header>
+
+<div class="page-head">
+  <div class="wrap">
+    <p class="crumbs"><a href="../projects.html">Projects</a> / Vendor management data warehouse</p>
+    <p class="eyebrow">Data engineering · SQL Server</p>
+    <h1>Vendor management data warehouse</h1>
+    <p>A data warehouse for purchasing data, built for my MSc with sample data. It brings vendor and purchase records into one model that is ready for reporting.</p>
+  </div>
+</div>
+
+<main id="main" class="wrap">
+
+  <section>
+    <div class="split">
+      <div class="prose">
+        <h2>The problem</h2>
+        <p>Purchasing data is often spread across separate systems, with inconsistent names and no history of changes. That makes it hard to answer simple questions about vendors and spending.</p>
+
+        <h2 style="margin-top:32px">What I did</h2>
+        <ul>
+          <li><strong>Designed a star schema</strong> with one fact table for purchases and six dimension tables.</li>
+          <li><strong>Built the warehouse in SQL Server</strong>, with keys and relationships between the fact and dimension tables.</li>
+          <li><strong>Loaded the data with SSIS</strong> packages that extract, transform and load the source records.</li>
+          <li><strong>Recorded changes with SQL triggers</strong> so updates to records leave an audit trail.</li>
+          <li><strong>Cleaned the data with SQL</strong>, including correcting misspelt customer names so the same customer is not counted twice.</li>
+        </ul>
+
+        <h2 style="margin-top:32px">What it shows</h2>
+        <ul>
+          <li>Dimensional modelling: choosing the grain of a fact table and the dimensions around it.</li>
+          <li>ETL design with SSIS.</li>
+          <li>Data quality work in SQL before data reaches a report.</li>
+          <li>Change tracking for auditability.</li>
+        </ul>
+        <!-- ADD MORE: you can add your schema diagram here, for example:
+        <figure><img src="../assets/img/vendor-schema.png" alt="Star schema with the purchase fact table in the centre and six dimension tables around it"><figcaption>Star schema</figcaption></figure>
+        -->
+        <p class="note">Built with sample data for an MSc module. No real company data was used.</p>
+      </div>
+      <aside class="aside">
+        <h3>Project details</h3>
+        <dl>
+          <dt>Tools</dt><dd>SQL Server, SQL Server Integration Services (SSIS), T-SQL</dd>
+          <dt>Model</dt><dd>Star schema: 1 fact table, 6 dimension tables</dd>
+          <dt>Skills</dt><dd>Dimensional modelling, ETL, triggers, data cleaning</dd>
+          <dt>Context</dt><dd>MSc Big Data Analytics coursework</dd>
+        </dl>
+      </aside>
+    </div>
+  </section>
+
+  <nav class="pager" aria-label="More projects">
+    <a href="skin-cancer-xai.html"><small>Previous project</small>← Explainable AI for skin cancer prediction</a>
+    <a href="../projects.html" style="text-align:right"><small>Back to</small>All projects</a>
+  </nav>
+
+</main>
+
+<footer class="site-footer">
+  <div class="wrap">
+    <p>© 2026 Nethmi Pathirana · Brisbane, Australia</p>
+    <nav aria-label="Footer">
+      <a href="../projects.html">Projects</a>
+      <a href="../research.html">Research</a>
+      <a href="../about.html">About</a>
+      <a href="mailto:nethupathiranak@gmail.com">nethupathiranak@gmail.com</a>
+    </nav>
+  </div>
+</footer>
+</body>
+</html>
