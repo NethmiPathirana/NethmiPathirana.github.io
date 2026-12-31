@@ -211,3 +211,21 @@ tr.highlight td { background: #fdf3ea; }
   html { scroll-behavior: auto; }
   .card, .card:hover { transition: none; transform: none; }
 }
+
+/* LinkedIn */
+.btn-linkedin { display: inline-flex; align-items: center; gap: 8px; background: #0a66c2; color: #fff; border-color: #0a66c2; }
+.btn-linkedin:hover { background: #004182; border-color: #004182; color: #fff; }
+.btn-linkedin svg { width: 18px; height: 18px; }
+.linkedin-feature { display: flex; align-items: center; gap: 22px; padding: 26px 30px; border-radius: 14px; background: #0a66c2; color: #fff; text-decoration: none; box-shadow: 0 8px 24px rgba(10,102,194,.25); transition: background .15s, transform .15s; }
+.linkedin-feature:hover { background: #004182; color: #fff; transform: translateY(-2px); }
+.linkedin-feature .li-logo { width: 54px; height: 54px; flex: none; }
+.linkedin-feature .li-text { display: flex; flex-direction: column; flex: 1; }
+.linkedin-feature .li-kicker { font-size: .8rem; font-weight: 700; letter-spacing: .1em; text-transform: uppercase; color: #cfe3f7; }
+.linkedin-feature strong { font-size: 1.5rem; line-height: 1.25; margin-top: 2px; }
+.linkedin-feature .li-sub { color: #dbe9f7; font-size: .97rem; margin-top: 2px; }
+.linkedin-feature .li-cta { flex: none; background: #fff; color: #0a66c2; font-weight: 700; padding: 10px 20px; border-radius: 999px; }
+@media (max-width: 680px) {
+  .linkedin-feature { flex-direction: column; align-items: flex-start; gap: 14px; padding: 22px; }
+  .linkedin-feature .li-logo { width: 42px; height: 42px; }
+}
+@media (prefers-reduced-motion: reduce) { .linkedin-feature, .linkedin-feature:hover { transition: none; transform: none; } }
