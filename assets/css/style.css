@@ -44,7 +44,8 @@ a:focus-visible, button:focus-visible { outline: 3px solid var(--orange); outlin
 .hero p.lead { max-width: 36em; margin-top: 20px; font-size: 1.1rem; }
 .hero .photo { width: 220px; height: 220px; flex: none; border-radius: 50%; object-fit: cover; object-position: center 22%; border: 5px solid rgba(255,255,255,.9); }
 .actions { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 28px; }
-.btn { display: inline-block; padding: 10px 20px; border-radius: 999px; font-weight: 600; font-size: .97rem; text-decoration: none; border: 2px solid currentColor; }
+.btn { display: inline-flex; align-items: center; justify-content: center; gap: 8px; min-height: 46px; padding: 0 22px; border-radius: 999px; font-weight: 600; font-size: .97rem; line-height: 1.2; white-space: nowrap; text-decoration: none; border: 2px solid currentColor; transition: background .15s, color .15s, border-color .15s; }
+.btn svg { width: 18px; height: 18px; flex: none; }
 .btn-light { background: var(--white); color: var(--purple); border-color: var(--white); }
 .btn-light:hover { background: #ece7f8; color: var(--purple-dark); }
 .btn-ghost { color: var(--white); }
@@ -57,6 +58,7 @@ a:focus-visible, button:focus-visible { outline: 3px solid var(--orange); outlin
 /* Page header for inner pages */
 .page-head { background: var(--tint); padding: 56px 0 44px; border-bottom: 1px solid var(--line); }
 .page-head .eyebrow { margin-bottom: 8px; }
+.page-head p.eyebrow, .card p.eyebrow { color: var(--orange); }
 .page-head h1 { font-size: clamp(2rem, 5vw, 2.9rem); line-height: 1.12; letter-spacing: -.02em; max-width: 22em; }
 .page-head p { margin-top: 14px; max-width: 44em; color: var(--soft); font-size: 1.08rem; }
 .crumbs { font-size: .92rem; margin-bottom: 14px; color: var(--soft); }
@@ -87,6 +89,14 @@ li { margin-top: 6px; }
 .card:hover { box-shadow: 0 8px 26px rgba(54,42,102,.12); transform: translateY(-2px); }
 .card .thumb { aspect-ratio: 16 / 9; object-fit: cover; object-position: top left; border-bottom: 1px solid var(--line); width: 100%; }
 .card .thumb-art { aspect-ratio: 16 / 9; display: flex; align-items: center; justify-content: center; border-bottom: 1px solid var(--line); background: linear-gradient(135deg, var(--purple) 0%, #6a55b8 100%); color: var(--white); font-weight: 700; font-size: 1.15rem; text-align: center; padding: 20px; }
+.cards-wide { grid-template-columns: 1fr; }
+.card-wide { flex-direction: row; }
+.card-wide .thumb-art { flex: 0 0 44%; aspect-ratio: auto; min-height: 240px; border-bottom: 0; border-right: 1px solid var(--line); }
+.card-wide .body { flex: 1; justify-content: center; }
+@media (max-width: 760px) {
+  .card-wide { flex-direction: column; }
+  .card-wide .thumb-art { flex: none; aspect-ratio: 16 / 9; min-height: 0; border-right: 0; border-bottom: 1px solid var(--line); }
+}
 .card .thumb-art.alt { background: linear-gradient(135deg, #2f4f6b 0%, #4f7ea3 100%); }
 .card .body { padding: 20px 22px 22px; display: flex; flex-direction: column; flex: 1; }
 .card h3 a { color: var(--ink); text-decoration: none; }
@@ -111,6 +121,7 @@ li { margin-top: 6px; }
 .findings { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 18px; margin-top: 22px; }
 .finding { border-top: 3px solid var(--orange); background: var(--white); border-radius: 0 0 var(--radius) var(--radius); padding: 16px 18px; box-shadow: 0 1px 0 var(--line), 0 0 0 1px var(--line) inset; }
 .finding b { display: block; font-size: 1.05rem; }
+.findings-2 { grid-template-columns: repeat(2, 1fr); }
 .finding p { margin-top: 6px; color: var(--soft); font-size: .96rem; }
 
 /* Figures */
@@ -212,20 +223,33 @@ tr.highlight td { background: #fdf3ea; }
   .card, .card:hover { transition: none; transform: none; }
 }
 
-/* LinkedIn */
-.btn-linkedin { display: inline-flex; align-items: center; gap: 8px; background: #0a66c2; color: #fff; border-color: #0a66c2; }
-.btn-linkedin:hover { background: #004182; border-color: #004182; color: #fff; }
-.btn-linkedin svg { width: 18px; height: 18px; }
-.linkedin-feature { display: flex; align-items: center; gap: 22px; padding: 26px 30px; border-radius: 14px; background: #0a66c2; color: #fff; text-decoration: none; box-shadow: 0 8px 24px rgba(10,102,194,.25); transition: background .15s, transform .15s; }
-.linkedin-feature:hover { background: #004182; color: #fff; transform: translateY(-2px); }
-.linkedin-feature .li-logo { width: 54px; height: 54px; flex: none; }
-.linkedin-feature .li-text { display: flex; flex-direction: column; flex: 1; }
-.linkedin-feature .li-kicker { font-size: .8rem; font-weight: 700; letter-spacing: .1em; text-transform: uppercase; color: #cfe3f7; }
-.linkedin-feature strong { font-size: 1.5rem; line-height: 1.25; margin-top: 2px; }
-.linkedin-feature .li-sub { color: #dbe9f7; font-size: .97rem; margin-top: 2px; }
-.linkedin-feature .li-cta { flex: none; background: #fff; color: #0a66c2; font-weight: 700; padding: 10px 20px; border-radius: 999px; }
+/* Contact rows */
+.contact-list { display: grid; gap: 16px; }
+.contact-row { display: flex; align-items: center; gap: 20px; padding: 22px 26px; border: 1px solid var(--line); border-radius: 14px; background: var(--white); color: var(--ink); text-decoration: none; transition: box-shadow .15s, border-color .15s; }
+a.contact-row:hover { border-color: #cfc6e6; box-shadow: 0 8px 24px rgba(54,42,102,.10); color: var(--ink); }
+.contact-icon { width: 52px; height: 52px; flex: none; display: flex; align-items: center; justify-content: center; border-radius: 12px; background: var(--tint); color: var(--purple); }
+.contact-icon svg { width: 26px; height: 26px; }
+.contact-text { display: flex; flex-direction: column; flex: 1; min-width: 0; }
+.contact-label { font-size: .78rem; font-weight: 700; letter-spacing: .1em; text-transform: uppercase; color: var(--orange); }
+.contact-value { font-size: 1.2rem; font-weight: 700; margin-top: 2px; overflow-wrap: anywhere; }
+.contact-note { color: var(--soft); font-size: .95rem; margin-top: 2px; }
+.contact-action { flex: none; }
+.contact-row--linkedin { background: #0a66c2; border-color: #0a66c2; color: var(--white); }
+a.contact-row--linkedin:hover { background: #08549f; border-color: #08549f; color: var(--white); box-shadow: 0 10px 26px rgba(10,102,194,.28); }
+.contact-row--linkedin .contact-icon { background: var(--white); color: #0a66c2; }
+.contact-row--linkedin .contact-label { color: #cfe3f7; }
+.contact-row--linkedin .contact-note { color: #dbe9f7; }
+.contact-row--linkedin .btn-light { color: #0a66c2; }
 @media (max-width: 680px) {
-  .linkedin-feature { flex-direction: column; align-items: flex-start; gap: 14px; padding: 22px; }
-  .linkedin-feature .li-logo { width: 42px; height: 42px; }
+  .contact-row { flex-wrap: wrap; align-items: flex-start; padding: 20px; gap: 14px 16px; }
+  .contact-value { font-size: 1.05rem; overflow-wrap: normal; word-break: normal; }
+  .stats { grid-template-columns: 1fr 1fr; gap: 12px; }
+  .stat { padding: 14px 16px; }
+  .stat b { font-size: 1.5rem; }
+  .findings-2 { grid-template-columns: 1fr; }
+  .contact-icon { width: 44px; height: 44px; }
+  .contact-text { flex-basis: 100%; }
+  .contact-action { width: 100%; }
+  .actions .btn { flex: 1 1 auto; }
 }
-@media (prefers-reduced-motion: reduce) { .linkedin-feature, .linkedin-feature:hover { transition: none; transform: none; } }
+@media (prefers-reduced-motion: reduce) { .btn, .contact-row { transition: none; } }
